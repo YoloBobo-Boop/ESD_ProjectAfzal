@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facility Booking Portal</title>
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+  <div class="background-shape shape-1"></div>
+  <div class="background-shape shape-2"></div>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <span class="badge">Smart Booking System</span>
+        <h1>Manage bookings with separate user and admin access.</h1>
+        <p class="hero-text">
+          Users can create, update, and delete their own bookings. Admins can register, log in, view every booking, and filter by username, date, status, and location.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-label">User Access</span>
+          <strong>Create · Edit · Delete</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Admin Access</span>
+          <strong>All Bookings + Filters</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-strip" id="summaryStrip">
+      <div class="summary-card">
+        <span>Total</span>
+        <strong id="totalBookings">0</strong>
+      </div>
+      <div class="summary-card">
+        <span>Pending</span>
+        <strong id="pendingBookings">0</strong>
+      </div>
+      <div class="summary-card">
+        <span>Confirmed</span>
+        <strong id="confirmedBookings">0</strong>
+      </div>
+      <div class="summary-card">
+        <span>Cancelled</span>
+        <strong id="cancelledBookings">0</strong>
+      </div>
+    </section>
+
+    <section class="grid-layout">
+      <div class="panel auth-panel">
+        <div class="panel-heading">
+          <h2>Account Access</h2>
+          <p>Choose the correct account type before registering or logging in.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Login</button>
+          <button class="tab" data-tab="register">User Register</button>
+          <button class="tab" data-tab="admin-register">Admin Register</button>
+        </div>
+
+        <form id="loginForm" class="form active-form">
+          <label>Username
+            <input type="text" id="loginUsername" placeholder="Enter username" required />
+          </label>
+          <label>Password
+            <input type="password" id="loginPassword" placeholder="Enter password" required />
+          </label>
+          <button type="submit" class="primary-btn">Login</button>
+        </form>
+
+        <form id="registerForm" class="form hidden">
+          <label>Email
+            <input type="email" id="registerEmail" placeholder="Enter email" required />
+          </label>
+          <label>Username
+            <input type="text" id="registerUsername" placeholder="Create username" required />
+          </label>
+          <label>Password
+            <input type="password" id="registerPassword" placeholder="Create password" required />
+          </label>
+          <button type="submit" class="primary-btn">Create User Account</button>
+        </form>
+
+        <form id="adminRegisterForm" class="form hidden">
+          <label>Email
+            <input type="email" id="adminRegisterEmail" placeholder="Enter admin email" required />
+          </label>
+          <label>Username
+            <input type="text" id="adminRegisterUsername" placeholder="Create admin username" required />
+          </label>
+          <label>Password
+            <input type="password" id="adminRegisterPassword" placeholder="Create admin password" required />
+          </label>
+          <button type="submit" class="primary-btn">Create Admin Account</button>
+        </form>
+
+        <p id="authMessage" class="message"></p>
+      </div>
+
+      <div class="panel dashboard-panel">
+        <div class="panel-heading booking-header">
+          <div>
+            <h2 id="dashboardTitle">Booking Dashboard</h2>
+            <p id="welcomeText">Please log in to start managing bookings.</p>
+          </div>
+          <button id="logoutBtn" class="secondary-btn hidden">Logout</button>
+        </div>
+
+        <form id="bookingForm" class="form booking-form hidden">
+          <input type="hidden" id="bookingId" />
+          <div class="form-grid">
+            <label>Location / Facility Name
+              <input type="text" id="facilityDescription" placeholder="Example: Meeting Room A" required />
+            </label>
+            <label>Booking Status
+              <select id="bookingStatus">
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label>From
+              <input type="datetime-local" id="bookingDateFrom" required />
+            </label>
+            <label>To
+              <input type="datetime-local" id="bookingDateTo" required />
+            </label>
+          </div>
+          <div class="action-row">
+            <button type="submit" class="primary-btn" id="saveBookingBtn">Save Booking</button>
+            <button type="button" class="ghost-btn hidden" id="cancelEditBtn">Cancel Edit</button>
+          </div>
+        </form>
+
+        <section id="adminFilters" class="panel-section hidden">
+          <div class="section-heading">
+            <h3>Admin Filters</h3>
+            <p>Filter all bookings across every account.</p>
+          </div>
+          <div class="filter-grid">
+            <label>Username
+              <input type="text" id="filterUsername" placeholder="Search by username" />
+            </label>
+            <label>Date
+              <input type="date" id="filterDate" />
+            </label>
+            <label>Status
+              <select id="filterStatus">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label>Location Name
+              <input type="text" id="filterLocation" placeholder="Search by location" />
+            </label>
+          </div>
+          <div class="action-row">
+            <button type="button" id="applyFiltersBtn" class="primary-btn">Apply Filters</button>
+            <button type="button" id="clearFiltersBtn" class="ghost-btn">Clear Filters</button>
+          </div>
+        </section>
+
+        <p id="bookingMessage" class="message"></p>
+
+        <div id="emptyState" class="empty-state">
+          <h3>No access yet</h3>
+          <p>Once you log in, your booking dashboard will appear here.</p>
+        </div>
+
+        <div id="bookingList" class="booking-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
