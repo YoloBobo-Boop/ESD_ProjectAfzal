@@ -12,9 +12,9 @@ using System;
 using System.Reflection;
 
 [assembly: System.Reflection.AssemblyCompanyAttribute("ESD_Project")]
-[assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
+[assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12f85bc56d36d17b63b5f85abf31c87b8ef327ac")]
 [assembly: System.Reflection.AssemblyProductAttribute("ESD_Project")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ESD_Project")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
